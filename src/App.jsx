@@ -4,9 +4,7 @@ import './App.css';
 const DEFAULT_AVATAR = 'https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=100&h=100&fit=crop';
 
 export default function App() {
-  // ==========================================
-  // ALL JAVASCRIPT LOGIC
-  // ==========================================
+
   const [movies, setMovies] = useState([
     {
       id: 1,
@@ -26,41 +24,30 @@ export default function App() {
   const [error, setError] = useState('');
   const [hoverRating, setHoverRating] = useState(0);
 
+  // Write your JavaScript functions here (event handlers, helpers, etc.)
+
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-    setError('');
+    
   };
 
   const handleRating = (rating) => {
-    setFormData({ ...formData, rating });
-    setError('');
+    
   };
 
   const closeAndResetModal = () => {
-    setIsModalOpen(false);
-    setFormData(initForm);
-    setError('');
+    
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.title || !formData.review || formData.rating === 0 || !formData.genre || !formData.releaseYear || !formData.platform) {
-      return setError('Please fill all fields and provide a rating.');
-    }
     
-    // Add new review to existing array
-    setMovies([{ ...formData, imageUrl: DEFAULT_AVATAR, id: Date.now() }, ...movies]);
-    closeAndResetModal();
   };
 
-  // ==========================================
-  // ALL HTML (JSX) RENDERING
-  // ==========================================
+
   return (
     <div className="app-container">
       <header className="header">
         <h1>Movie Reviews</h1>
-        <button className="btn-primary" onClick={() => setIsModalOpen(true)}>
+        <button className="btn-primary" >
           + Add Review
         </button>
       </header>
